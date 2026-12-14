@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+captions.ass
+motion.mp4
+out.mp4

@@ -1,0 +1,13 @@
+{
+  "size": [1080, 1920],
+  "fps": 30,
+  "transition": {"type": "cut"},
+  "shots": [
+    {"image": "examples/stills/still_1.jpg", "start": 0.0,  "end": 2.2,  "motion": "kenburns", "zoom": "in",  "pan": "right"},
+    {"image": "examples/stills/still_2.jpg", "start": 2.2,  "end": 4.3,  "motion": "punch"},
+    {"image": "examples/stills/still_3.jpg", "start": 4.3,  "end": 6.4,  "motion": "parallax", "pan": "left",
+     "fg": "examples/stills/fg_seaweed.png"},
+    {"image": "examples/stills/still_1.jpg", "start": 6.4,  "end": 8.6,  "motion": "kenburns", "zoom": "out", "pan": "left"},
+    {"image": "examples/stills/still_2.jpg", "start": 8.6,  "end": 10.8, "motion": "punch"}
+  ]
+}
