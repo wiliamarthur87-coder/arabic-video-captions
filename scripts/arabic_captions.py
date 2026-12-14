@@ -33,12 +33,12 @@ Script JSON
   "fps": 30,
   "font": "Noto Naskh Arabic",
   "lines": [
-    {"start": 0.0, "end": 2.4, "text": "الموزة اللي بقت سودا", "keyword": "سودا"},
-    {"start": 2.4, "end": 5.1, "text": "كل الناس ضحكت عليها", "keyword": "ضحكت",
-     "words": [{"text": "كل", "start": 2.4, "end": 2.7}]}
+    {"start": 0.0, "end": 2.4, "text": "أول سطر من السكريبت", "keyword": "أول"},
+    {"start": 2.4, "end": 5.1, "text": "وتاني سطر بيوضح الفكرة", "keyword": "الفكرة",
+     "words": [{"text": "وتاني", "start": 2.4, "end": 2.7}]}
   ],
   "info": [
-    {"start": 1.0, "end": 4.0, "title": "القاهرة", "subtitle": "14 ديسمبر"}
+    {"start": 1.0, "end": 4.0, "title": "المكان", "subtitle": "14 ديسمبر"}
   ]
 }
 

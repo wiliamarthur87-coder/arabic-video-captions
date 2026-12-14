@@ -4,6 +4,7 @@ the same frame rendered by scripts/arabic_captions.py."""
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -21,11 +22,31 @@ def ffmpeg(*args: str) -> None:
     subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", *args], check=True)
 
 
-def find_font(*candidates: str) -> str:
-    for path in candidates:
-        if os.path.exists(path):
-            return path
-    sys.exit("error: no usable font found; edit find_font() in examples/make_before_after.py")
+def fc_match(pattern: str) -> str:
+    """Ask fontconfig for a font file; empty string when nothing matches."""
+    if not shutil.which("fc-match"):
+        return ""
+    out = subprocess.run(["fc-match", "-f", "%{file}", pattern],
+                         capture_output=True, text=True).stdout.strip()
+    return out if out and os.path.exists(out) else ""
+
+
+def find_fonts() -> tuple[str, str]:
+    """(font with Arabic coverage, font with Latin coverage).
+
+    Nothing is bundled with this repo: both are resolved from the fonts the
+    machine already has. Noto Naskh Arabic and DejaVu Sans are both free
+    (OFL / public-domain-ish); install one if the lookup fails.
+    """
+    arabic = (fc_match("Noto Naskh Arabic:style=Bold")
+              or fc_match("Noto Kufi Arabic:style=Bold")
+              or fc_match("Cairo:style=Bold")
+              or fc_match("sans:lang=ar"))
+    latin = fc_match("DejaVu Sans:style=Bold") or fc_match("sans:style=Bold") or arabic
+    if not arabic:
+        sys.exit("error: no font with Arabic coverage found. Install Noto Naskh "
+                 "Arabic or Noto Kufi Arabic (both OFL) and re-run.")
+    return arabic, latin
 
 
 def main() -> int:
@@ -39,10 +60,7 @@ def main() -> int:
 
     # A font with Arabic coverage for the drawtext attempt, and a Latin font
     # for the labels (Arabic-only fonts have no Latin glyphs).
-    font = find_font("/usr/share/fonts/truetype/noto/NotoNaskhArabic-Bold.ttf",
-                     "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
-    label_font_path = find_font("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
-                                font)
+    font, label_font_path = find_fonts()
     before = os.path.join(work, "before.png")
     # The naive way: drawtext, one flat size, no scrim, no wrapping, no timing.
     ffmpeg("-i", STILL,
